@@ -43,7 +43,7 @@
       <div class="item sel" data-go="videos">▶ Videos<small>Watch 2 Five Da Raptor in the lens</small></div>
       <div class="item" data-go="prompter">🎤 Teleprompter<small>TWENTY FOUR SEVEN lyrics, band-scrolled</small></div>
       <div class="item" data-go="latest">🆕 Latest<small>Newest drops + this week</small></div>
-      <div class="item" data-go="live">🔴 Go Live<small>POV streaming checklist</small></div>
+      <div class="item" data-go="live">🔴 Live<small>Stream view + live chat in the lens</small></div>
       <div class="item" data-go="links">🔗 Links<small>Music, socials, booking</small></div>
     </div>
     <div class="hint">Swipe ↑↓ · pinch to open · Esc = back</div>
@@ -115,10 +115,12 @@ Yeah, yeah, yeah… (to fade)</div></div>
 
   <!-- LIVE -->
   <div class="screen" id="live">
-    <div class="back">← Go Live</div>
-    <div class="card"><b>Instagram / Facebook live</b><br>Meta AI app → Glasses → Live stream → pick platform → go. Your POV, hands-free.</div>
-    <div class="card"><b>YouTube / TikTok / Twitch live</b><br>Streamhand route (free, Developer Mode) pushes your glasses view out live. Ask M to set it up.</div>
-    <div class="card"><b>Before you go</b><br>Glasses charged · phone close · 5GHz Wi-Fi if you can · say the title out loud in the first 10 seconds.</div>
+    <div class="back">← Live</div>
+    <div id="liveWrap"></div>
+    <div class="card" id="liveIdle"><b>Not live right now</b><br>When you go live on YouTube, send M the stream link — this screen switches to your stream + live chat in the lens.</div>
+    <div class="card"><b>Go live POV (Instagram / Facebook)</b><br>Meta AI app → Glasses → Live stream → pick platform → go. Hands-free, your point of view.</div>
+    <div class="card"><b>Go live on YouTube / TikTok / Twitch</b><br>Streamhand route (free, Developer Mode) sends your glasses view out live. M walks you through setup.</div>
+    <div class="card"><b>Before you go</b><br>Glasses charged · phone close · strong Wi-Fi · say the title out loud in the first 10 seconds · pin a welcome comment.</div>
     <div class="hint">Esc = back</div>
   </div>
 
@@ -177,6 +179,15 @@ Yeah, yeah, yeah… (to fade)</div></div>
   document.querySelectorAll('.item,.vid').forEach(el => el.addEventListener('click', () => {
     const it = items(); idx = it.indexOf(el); refresh(); pick();
   }));
+
+  // LIVE: M sets LIVE_VIDEO_ID when Gilbert goes live on YouTube (or pass ?v=VIDEO_ID)
+  const LIVE_VIDEO_ID = new URLSearchParams(location.search).get('v') || '';
+  if (LIVE_VIDEO_ID) {
+    document.getElementById('liveIdle').style.display = 'none';
+    document.getElementById('liveWrap').innerHTML =
+      '<iframe src="https://www.youtube.com/embed/' + LIVE_VIDEO_ID + '?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>' +
+      '<iframe style="height:210px;margin-top:10px" src="https://www.youtube.com/live_chat?v=' + LIVE_VIDEO_ID + '&embed_domain=thirdclassmusic123-pixel.github.io"></iframe>';
+  }
 </script>
 </body>
 </html>
