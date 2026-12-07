@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=600, initial-scale=1.0">
+<title>Thirdclass Lens</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:#000; color:#fff; font-family:Arial,Helvetica,sans-serif; width:600px; height:600px; overflow:hidden; }
+  #app { width:600px; height:600px; padding:36px; display:flex; flex-direction:column; }
+  .kicker { color:#e8b64c; letter-spacing:.3em; font-size:15px; text-transform:uppercase; }
+  h1 { font-size:44px; margin:6px 0 4px; }
+  .sub { color:#bbb; font-size:17px; margin-bottom:22px; }
+  .menu { display:flex; flex-direction:column; gap:12px; }
+  .item { border:2px solid #333; border-radius:14px; padding:18px 20px; font-size:24px; background:#0a0a0a; }
+  .item small { display:block; font-size:15px; color:#999; margin-top:3px; }
+  .item.sel { border-color:#e8b64c; background:#171307; color:#ffd97a; }
+  .hint { margin-top:auto; color:#777; font-size:14px; text-align:center; }
+  .screen { display:none; flex-direction:column; height:100%; }
+  .screen.on { display:flex; }
+  .back { color:#e8b64c; font-size:16px; margin-bottom:14px; }
+  .vid { border:2px solid #333; border-radius:14px; padding:16px; margin-bottom:12px; font-size:21px; background:#0a0a0a; }
+  .vid.sel { border-color:#e8b64c; background:#171307; }
+  .vid small { display:block; color:#999; font-size:14px; margin-top:3px; }
+  iframe { width:100%; height:300px; border:0; border-radius:12px; background:#111; }
+  #prompter { overflow:hidden; flex:1; position:relative; }
+  #prompterText { font-size:30px; line-height:1.55; white-space:pre-line; transition:transform .35s ease; padding-bottom:420px; }
+  #prompterText .sec { color:#e8b64c; font-size:20px; letter-spacing:.2em; }
+  .card { border:2px solid #333; border-radius:14px; padding:18px; font-size:20px; line-height:1.5; margin-bottom:12px; background:#0a0a0a; }
+  .card b { color:#ffd97a; }
+  .big { font-size:26px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <div class="screen on" id="home">
+    <div class="kicker">Thirdclass · San Antonio</div>
+    <h1>2 FIVE Lens</h1>
+    <div class="sub">Make it work with what's in the room.</div>
+    <div class="menu" id="homeMenu">
+      <div class="item sel" data-go="videos">▶ Videos<small>Watch 2 Five Da Raptor in the lens</small></div>
+      <div class="item" data-go="prompter">🎤 Teleprompter<small>TWENTY FOUR SEVEN lyrics, band-scrolled</small></div>
+      <div class="item" data-go="live">🔴 Go Live<small>POV streaming checklist</small></div>
+      <div class="item" data-go="links">🔗 Links<small>Music, socials, booking</small></div>
+    </div>
+    <div class="hint">Swipe ↑↓ · pinch to open · Esc = back</div>
+  </div>
+
+  <!-- VIDEOS -->
+  <div class="screen" id="videos">
+    <div class="back">← Videos</div>
+    <div id="playerWrap"></div>
+    <div id="vidList">
+      <div class="vid sel" data-yt="mmOgoHQoCvE">Freestyle Fridays: Texas Takeover<small>2 Five Da Raptor featured · live freestyle</small></div>
+      <div class="vid" data-yt="qezGaxn1kX4">Freestyle Fridays Winner — Week 3<small>Jan 26 winning performance</small></div>
+      <div class="vid" data-yt="9LE2gwUmIJw">Freestyle Fridays Winner — Week 2<small>Jan 19 winning performance</small></div>
+    </div>
+    <div class="hint">Pinch to play · more drops land here as they release</div>
+  </div>
+
+  <!-- PROMPTER -->
+  <div class="screen" id="prompter">
+    <div class="back">← Teleprompter · TWENTY FOUR SEVEN</div>
+    <div id="prompter"><div id="prompterText"><span class="sec">INTRO</span>
+Yeah, yeah, yeah —
+how the fuck do you do it?
+Look at my demographic…
+
+<span class="sec">VERSE</span>
+Everyone in the system has an opinion about the approach
+No one willing to encroach
+They see it as stupidity or weakness
+This empathy, they only see the way that was shown,
+rich motherfuckers above em like cmon, almost there…
+Keep trying, I get the path shows ways that develop a path
+but the wrath and trauma for your youngens is not the best thing to pass down,
+we dysfunctional and I think that's how the big bad gov want us,
+in the glove I carry a hand that held an object that took a life,
+thus no investigation cause the human wasn't worth investigating,
+like my brother when his brain was swelling but was dying from his liver failing
+just a druggy who was back alley operating, did regular deals w Satan
+And was comfortable in filth like the source of bacon, cream, dollars dineros,
+all man made things that got us in perils, murderous and hating.
+Fight it till I die and my vision narrows
+praise the most high for letting me know why
+
+<span class="sec">HOOK</span>
+I will never be like them, don't belong here,
+waiting for the immigration to take me home
+I will never be like them
+I will never be like them
+
+<span class="sec">BRIDGE</span>
+If the glove fits, you must acquit
+I will never be like them, don't belong here
+[bridge word — confirm with Gilbert]
+Call those hoes, I know just what to do with the ice
+
+<span class="sec">OUTRO</span>
+Yeah, yeah, yeah… (to fade)</div></div>
+    <div class="hint">Swipe ↓ to scroll · pinch = auto-scroll on/off</div>
+  </div>
+
+  <!-- LIVE -->
+  <div class="screen" id="live">
+    <div class="back">← Go Live</div>
+    <div class="card"><b>Instagram / Facebook live</b><br>Meta AI app → Glasses → Live stream → pick platform → go. Your POV, hands-free.</div>
+    <div class="card"><b>YouTube / TikTok / Twitch live</b><br>Streamhand route (free, Developer Mode) pushes your glasses view out live. Ask M to set it up.</div>
+    <div class="card"><b>Before you go</b><br>Glasses charged · phone close · 5GHz Wi-Fi if you can · say the title out loud in the first 10 seconds.</div>
+    <div class="hint">Esc = back</div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="screen" id="links">
+    <div class="back">← Links</div>
+    <div class="card big"><b>Listen</b><br>TWENTY FOUR SEVEN — Apple Music</div>
+    <div class="card big"><b>Instagram</b> @2five_live<br><b>TikTok</b> @2fivedaraptor<br><b>YouTube</b> @2fivedaraptor</div>
+    <div class="card big"><b>Book / press</b><br>thirdclassmusic123@gmail.com</div>
+    <div class="hint">Esc = back</div>
+  </div>
+
+</div>
+<script>
+  let screen = 'home';
+  const menus = { home: '#homeMenu .item', videos: '#vidList .vid' };
+  let idx = 0, autoScroll = null, scrollY = 0;
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+    screen = id; idx = 0; refresh();
+    if (id !== 'prompter' && autoScroll) { clearInterval(autoScroll); autoScroll = null; }
+    if (id !== 'videos') document.getElementById('playerWrap').innerHTML = '';
+  }
+  function items() { return menus[screen] ? [...document.querySelectorAll(menus[screen])] : []; }
+  function refresh() { items().forEach((el, i) => el.classList.toggle('sel', i === idx)); }
+  function move(d) {
+    if (screen === 'prompter') {
+      scrollY = Math.max(0, scrollY + d * 120);
+      document.getElementById('prompterText').style.transform = 'translateY(' + (-scrollY) + 'px)';
+      return;
+    }
+    const it = items(); if (!it.length) return;
+    idx = (idx + d + it.length) % it.length; refresh();
+  }
+  function pick() {
+    if (screen === 'prompter') {
+      if (autoScroll) { clearInterval(autoScroll); autoScroll = null; }
+      else autoScroll = setInterval(() => move(1), 2600);
+      return;
+    }
+    const el = items()[idx]; if (!el) return;
+    if (el.dataset.go) show(el.dataset.go);
+    else if (el.dataset.yt) {
+      document.getElementById('playerWrap').innerHTML =
+        '<iframe src="https://www.youtube.com/embed/' + el.dataset.yt + '?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { move(1); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { move(-1); e.preventDefault(); }
+    else if (e.key === 'Enter' || e.key === ' ') { pick(); e.preventDefault(); }
+    else if (e.key === 'Escape') { if (screen !== 'home') show('home'); }
+  });
+  document.querySelectorAll('.item,.vid').forEach(el => el.addEventListener('click', () => {
+    const it = items(); idx = it.indexOf(el); refresh(); pick();
+  }));
+</script>
+</body>
+</html>
